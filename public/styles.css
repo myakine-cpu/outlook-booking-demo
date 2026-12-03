@@ -1,0 +1,271 @@
+:root {
+  --ink: #13231c;
+  --muted: #4d5f56;
+  --paper: #f3f6f2;
+  --panel: rgba(255, 255, 255, 0.72);
+  --line: rgba(19, 35, 28, 0.12);
+  --accent: #0f7a5f;
+  --accent-deep: #0a5342;
+  --glow: #c8e7b8;
+  --shadow: 0 24px 60px rgba(19, 35, 28, 0.12);
+  --radius: 22px;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font-body);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(200, 231, 184, 0.55), transparent 42%),
+    radial-gradient(circle at 88% 0%, rgba(15, 122, 95, 0.16), transparent 36%),
+    linear-gradient(160deg, #eef5ea 0%, var(--paper) 48%, #e4eee8 100%);
+}
+
+.bg-glow {
+  position: fixed;
+  inset: auto -10% -20% auto;
+  width: min(52vw, 520px);
+  height: min(52vw, 520px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(15, 122, 95, 0.18), transparent 70%);
+  filter: blur(10px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.top,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+  width: min(1080px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem 0 0.5rem;
+}
+
+.brand {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.ghost {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.ghost:hover {
+  color: var(--accent-deep);
+}
+
+.hero {
+  padding: 4.5rem 0 3rem;
+  animation: rise 700ms ease both;
+}
+
+.kicker {
+  margin: 0 0 0.85rem;
+  color: var(--accent-deep);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+h1 {
+  max-width: 14ch;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-weight: 700;
+}
+
+.lead {
+  max-width: 38rem;
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.8rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.25rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.btn:hover {
+  background: var(--accent-deep);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.booking,
+.setup {
+  margin: 1rem 0 3rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  animation: rise 900ms ease both;
+}
+
+.section-head {
+  margin-bottom: 1.1rem;
+}
+
+.section-head h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.section-head p {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+}
+
+.booking-shell {
+  position: relative;
+  min-height: 720px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+iframe {
+  width: 100%;
+  height: 720px;
+  border: 0;
+  display: block;
+  background: #fff;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 0.75rem;
+  padding: 2rem;
+  text-align: center;
+  background:
+    linear-gradient(180deg, rgba(243, 246, 242, 0.95), rgba(255, 255, 255, 0.98));
+}
+
+.placeholder p {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.85rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.steps strong,
+.steps em,
+code {
+  color: var(--ink);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  background: rgba(15, 122, 95, 0.08);
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+}
+
+a {
+  color: var(--accent-deep);
+}
+
+footer {
+  padding: 0 0 2.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding-top: 2.8rem;
+  }
+
+  .booking,
+  .setup {
+    padding: 1rem;
+  }
+
+  .booking-shell,
+  iframe {
+    min-height: 640px;
+    height: 640px;
+  }
+}

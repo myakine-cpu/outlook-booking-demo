@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo RDV Outlook · Bookings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <header class="top">
+      <p class="brand">Outlook Booking Demo</p>
+      <a class="ghost" href="#reserver">Réserver</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="kicker">Test Dokploy · Microsoft Bookings</p>
+        <h1>Prenez rendez-vous selon ma disponibilité Outlook</h1>
+        <p class="lead">
+          Cette page embarque votre page Microsoft Bookings. Les créneaux libres
+          viennent de votre calendrier Outlook ; chaque réservation y est
+          ajoutée automatiquement.
+        </p>
+        <div class="actions">
+          <a class="btn" href="#reserver">Voir les créneaux</a>
+          <a class="btn btn-secondary" href="#setup">Comment configurer</a>
+        </div>
+      </section>
+
+      <section id="reserver" class="booking">
+        <div class="section-head">
+          <h2>Réserver un créneau</h2>
+          <p>
+            Si le cadre ci-dessous est vide, renseignez
+            <code>BOOKINGS_URL</code> dans Dokploy (voir setup).
+          </p>
+        </div>
+
+        <div id="booking-shell" class="booking-shell">
+          <iframe
+            id="bookings-frame"
+            title="Microsoft Bookings"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allow="clipboard-write"
+          ></iframe>
+          <div id="booking-placeholder" class="placeholder" hidden>
+            <strong>URL Bookings manquante</strong>
+            <p>
+              Créez une Shared booking page dans Outlook, puis définissez
+              l’variable d’environnement <code>BOOKINGS_URL</code> avec le lien
+              de la page (ex.
+              <code>https://outlook.office.com/book/...</code>).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="setup" class="setup">
+        <div class="section-head">
+          <h2>Checklist de test</h2>
+          <p>Validez le flux complet en 5 minutes.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            Ouvrez
+            <a href="https://outlook.office.com/bookings" target="_blank" rel="noreferrer"
+              >Microsoft Bookings</a
+            >
+            et créez une <strong>Shared booking page</strong>.
+          </li>
+          <li>
+            Ajoutez un service (ex. « Appel 30 min ») et liez votre calendrier
+            Outlook.
+          </li>
+          <li>
+            Ajoutez éventuellement des SDR comme <em>staff</em>, puis publiez la
+            page.
+          </li>
+          <li>
+            Copiez le lien de la page Bookings dans
+            <code>BOOKINGS_URL</code> sur Dokploy, redéployez.
+          </li>
+          <li>
+            Réservez un créneau test depuis cette page, puis vérifiez qu’il
+            apparaît dans Outlook.
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Demo légère pour tester Bookings + Outlook. Pas besoin de cal.diy pour
+        ce scénario.
+      </p>
+    </footer>
+
+    <script src="/config.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
